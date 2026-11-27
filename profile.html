@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Profil pembuat website Putar.">
+  <title>Profil Pembuat | Putar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="siteNav">
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html#beranda">Beranda</a></li>
+          <li><a href="index.html#playlist">Playlist</a></li>
+          <li><a href="index.html#usul">Usul Lagu</a></li>
+          <li><a href="profile.html" aria-current="page">Profil Pembuat</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Ganti ke mode gelap" aria-pressed="false">
+          <span aria-hidden="true" id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-profile" aria-labelledby="profileTitle">
+      <div class="container profile-head">
+        <div>
+          <h1 id="profileTitle">Adiva</h1>
+          <p class="lead">Mahasiswa Informatika 2025 Universitas Pembangunan Nasional Veteran Jakarta, mentee Study Club Web Basic KSM Veterantech 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="aboutTitle">
+      <div class="container two-col">
+        <div>
+          <h2 id="aboutTitle">Tentang saya</h2>
+          <p>Saya sedang belajar membuat website dengan HTML, CSS, dan JavaScript. Melalui project ini, saya berlatih menyusun HTML semantik, mengatur tampilan dengan CSS, dan menambah interaksi dengan JavaScript. Alasan memilih menggunakan tema musik untuk website ini adalah karena saya gemar mendengarkan musik juga bermain musik, jadi untuk playlist simple cukup menarik untuk dirancang.</p>
+        </div>
+
+        <div>
+          <h2>Yang dipakai di project ini</h2>
+          <ul class="skill-list">
+            <li><span>HTML semantik</span><meter min="0" max="100" value="80"></meter></li>
+            <li><span>CSS responsif</span><meter min="0" max="100" value="70"></meter></li>
+            <li><span>JavaScript DOM</span><meter min="0" max="100" value="60"></meter></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="featTitle">
+      <div class="container">
+        <h2 id="featTitle">Fitur website ini</h2>
+        <ol class="feature-list">
+          <li><strong>Pemutar musik.</strong> Putar, jeda, lagu berikutnya atau sebelumnya, acak, geser posisi lagu, dan atur volume.</li>
+          <li><strong>Cari dan filter.</strong> Daftar lagu bisa dicari lewat judul atau artis, dan disaring per genre atau favorit.</li>
+          <li><strong>Favorit tersimpan.</strong> Lagu yang diberi hati tetap ada saat halaman dibuka lagi.</li>
+          <li><strong>Usul lagu.</strong> Formulir dengan validasi yang menambah lagu baru ke daftar.</li>
+          <li><strong>Mode gelap dan menu hamburger.</strong> Pilihan tema tersimpan, menu navigasi menyesuaikan layar kecil.</li>
+        </ol>
+        <p><a class="btn" href="index.html">Kembali ke beranda</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Putar. Dibuat untuk Final Project Study Club Web Basic.</p>
+      <nav aria-label="Navigasi footer">
+        <a href="index.html">Beranda</a>
+        <a href="#main">Ke atas</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

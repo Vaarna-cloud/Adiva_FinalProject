@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Putar: playlist buatan sendiri untuk belajar, jalan sore, dan begadang.">
+  <title>Putar | Playlist Buatan Sendiri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="has-player">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="siteNav">
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#playlist">Playlist</a></li>
+          <li><a href="#usul">Usulan Lagu</a></li>
+          <li><a href="profile.html">Profil Pembuat</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Ganti ke mode gelap" aria-pressed="false">
+          <span aria-hidden="true" id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="beranda" aria-labelledby="heroTitle">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="heroTitle">Playlist untuk jam belajar, jalan sore, dan begadang.</h1>
+          <p class="lead">Delapan lagu pilihan, bisa kamu cari, saring, beri hati, dan tambah sendiri. Tekan putar dan biarkan jalan.</p>
+          <div class="hero-actions">
+            <button class="btn" id="playAll" type="button">Putar semua</button>
+            <button class="btn btn-ghost" id="shuffleAll" type="button">Acak dulu</button>
+          </div>
+        </div>
+
+        <figure class="now-card" id="nowCard" aria-live="polite">
+          <div class="disc" id="disc" style="--h:330" aria-hidden="true"></div>
+          <figcaption>
+            <p class="now-label" id="nowLabel">Belum ada lagu diputar</p>
+            <h2 id="nowTitle">Pilih lagu pertamamu</h2>
+            <p id="nowArtist">Tekan "Putar semua" atau pilih dari daftar.</p>
+            <div class="eq" id="heroEq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="playlist" aria-labelledby="playlistTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="playlistTitle">Playlist</h2>
+            <p class="section-intro" id="listSummary">8 lagu</p>
+          </div>
+          <div class="search">
+            <label class="sr-only" for="searchInput">Cari judul atau artis</label>
+            <input type="search" id="searchInput" placeholder="Cari judul atau artis" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter genre">
+          <button class="chip is-active" type="button" data-filter="semua" aria-pressed="true">Semua</button>
+          <button class="chip" type="button" data-filter="Lo-fi" aria-pressed="false">Lo-fi</button>
+          <button class="chip" type="button" data-filter="Pop" aria-pressed="false">Pop</button>
+          <button class="chip" type="button" data-filter="Indie" aria-pressed="false">Indie</button>
+          <button class="chip" type="button" data-filter="Akustik" aria-pressed="false">Akustik</button>
+          <button class="chip" type="button" data-filter="favorit" aria-pressed="false">Favorit <span id="favCount">0</span></button>
+        </div>
+
+        <ol class="track-list" id="trackList"></ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="usul" aria-labelledby="usulTitle">
+      <div class="container contact-grid">
+        <div>
+          <h2 id="usulTitle">Usulan lagu</h2>
+          <p class="section-intro">Punya lagu yang cocok masuk playlist ini? Isi formulirnya, lagunya langsung muncul di daftar.</p>
+        </div>
+
+        <form id="songForm" novalidate>
+          <div class="field">
+            <label for="judul">Judul lagu</label>
+            <input type="text" id="judul" name="judul" required>
+            <p class="error" id="judulError" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="artis">Nama artis</label>
+            <input type="text" id="artis" name="artis" required>
+            <p class="error" id="artisError" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="genre">Genre</label>
+            <select id="genre" name="genre" required>
+              <option value="">Pilih genre</option>
+              <option>Lo-fi</option>
+              <option>Pop</option>
+              <option>Indie</option>
+              <option>Akustik</option>
+            </select>
+            <p class="error" id="genreError" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="berkas">File lagu (opsional)</label>
+            <input type="file" id="berkas" name="berkas" accept="audio/*">
+            <p class="hint">Pilih file mp3 dari komputermu agar lagu benar-benar berbunyi. Lagu ini hilang kalau halaman dimuat ulang.</p>
+            <p class="error" id="berkasError" role="alert"></p>
+          </div>
+          <button class="btn" type="submit">Tambah ke playlist</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Putar. Dibuat untuk Final Project Study Club Web Basic.</p>
+      <nav aria-label="Navigasi footer">
+        <a href="#beranda">Ke atas</a>
+        <a href="profile.html">Profil Pembuat</a>
+      </nav>
+    </div>
+  </footer>
+
+  <section class="player" id="player" aria-label="Pemutar musik">
+    <div class="player-info">
+      <div class="cover" id="pCover" style="--h:330" aria-hidden="true"></div>
+      <div class="player-text">
+        <p class="p-title" id="pTitle">Belum ada lagu</p>
+        <p class="p-artist" id="pArtist">Pilih lagu untuk mulai</p>
+      </div>
+    </div>
+
+    <div class="player-main">
+      <div class="controls">
+        <button class="ctl" id="shuffleBtn" type="button" aria-label="Acak urutan" aria-pressed="false">🔀</button>
+        <button class="ctl" id="prevBtn" type="button" aria-label="Lagu sebelumnya">⏮</button>
+        <button class="ctl ctl-main" id="playBtn" type="button" aria-label="Putar">▶</button>
+        <button class="ctl" id="nextBtn" type="button" aria-label="Lagu berikutnya">⏭</button>
+      </div>
+      <div class="seek">
+        <span id="timeNow">0:00</span>
+        <input type="range" id="seekBar" min="0" max="100" value="0" step="1" aria-label="Posisi lagu">
+        <span id="timeTotal">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-vol">
+      <label for="volume" class="sr-only">Volume</label>
+      <span aria-hidden="true">🔊</span>
+      <input type="range" id="volume" min="0" max="100" value="40" aria-label="Volume">
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
